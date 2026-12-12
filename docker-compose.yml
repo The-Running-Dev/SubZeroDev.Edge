@@ -1,6 +1,8 @@
 # Cloudflare Tunnel connector for the hosts on the VPS that have no stack of their own (today:
-# containers.subzerodev.com -> Portainer). It joins `proxy-net`, so nothing is published on the host.
-# TUNNEL_TOKEN comes from the stack environment (deploy/, OpenTofu).
+# containers.subzerodev.com -> Portainer). It reaches Portainer over `portainer-edge`, which Portainer's own Compose
+# file (/srv/portainer, on the host) creates and only this connector joins, so nothing is published on the host and
+# Portainer is not on a network every app shares (SubZeroDev.Infra issue 30). `portainer-edge` must exist before
+# this stack is deployed. TUNNEL_TOKEN comes from the stack environment (deploy/, OpenTofu).
 services:
   cloudflared:
     image: cloudflare/cloudflared:2025.11.1
@@ -17,8 +19,8 @@ services:
       driver: json-file
       options: { max-size: 10m, max-file: "3" }
     networks:
-      - proxy-net
+      - portainer-edge
 
 networks:
-  proxy-net:
+  portainer-edge:
     external: true

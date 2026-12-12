@@ -1,6 +1,6 @@
 # deploy
 
-OpenTofu root for the edge tunnel: a Cloudflare tunnel with `containers.subzerodev.com` (Portainer, port 9000 on `proxy-net`), and a Portainer Git stack with one `cloudflared` container (`docker-compose.yml`). It takes more hosts as lines in `routes` (`main.tf`). State: R2 bucket `subzerodev-tofu-state`, key `apps/edge.tfstate`, encrypted. Run everything through `deploy/tofu.ps1`.
+OpenTofu root for the edge tunnel: a Cloudflare tunnel with `containers.subzerodev.com` (Portainer, port 9000 on `portainer-edge`, the network Portainer's own Compose file creates for this connector), and a Portainer Git stack with one `cloudflared` container (`docker-compose.yml`). It takes more hosts as lines in `routes` (`main.tf`). State: R2 bucket `subzerodev-tofu-state`, key `apps/edge.tfstate`, encrypted. Run everything through `deploy/tofu.ps1`.
 
 Cloudflare Access stays in front of `containers.subzerodev.com`: it runs at the Cloudflare edge, whatever the hostname points to. Portainer itself is not managed here: it keeps running from `/srv/portainer`.
 
